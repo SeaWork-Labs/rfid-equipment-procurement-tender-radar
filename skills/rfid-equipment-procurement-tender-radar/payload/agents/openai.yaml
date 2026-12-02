@@ -1,0 +1,34 @@
+name: rfid-equipment-procurement-tender-radar
+display_name: "RFID设备采购招投标商机雷达"
+display_name_en: "RFID Equipment Procurement Tender Radar"
+short_description: "面向RFID设备供应商查询读写器、电子标签、天线、手持终端、打印机、通道门、芯片等招采公告及结果，区分含RFID模块的门禁/资产/仓储软件平台与纯智能卡条码设备。"
+description: "面向RFID设备（读写器、阅读器、读卡器、电子标签、天线、手持终端、打印机、通道门、智能柜、芯片）供应商发现公开招采线索。根据公告采购标的识别设备形态，RFID作为子模块嵌入门禁/资产/仓储软件平台的不自动视为设备购置，分别标注；纯智能卡/IC卡、条码设备与RFID技术不同，仅作背景时标同词跨域命中。默认全国近30天第1页，分析默认近6个月有限样本；按类别、地区、时间、金额、采购人和企业筛选，输出清单与核验状态。以公告原文及采购文件为准，不虚构设备范围、数量、技术参数或资质。"
+default_prompt: "请使用 $rfid-equipment-procurement-tender-radar 帮我查询RFID设备（读写器、电子标签、天线、手持终端、打印机、通道门、芯片等）相关的招采公告与结果，按公告原文区分RFID设备购置、含RFID模块的门禁/资产/仓储软件平台与纯智能卡条码设备，并给出核验状态与原文链接。"
+examples_zh:
+  - "查全国近30天RFID读写器、电子标签与手持终端采购公告，先看第1页。"
+  - "查广东RFID设备采购，区分RFID读写器/标签硬件、含RFID模块的门禁资产系统与纯智能卡设备。"
+  - "分析近6个月RFID设备招中标公告的地区与品类分布，说明样本范围和限制。"
+examples_en:
+  - "Find nationwide RFID reader, electronic tag and handheld terminal procurement notices from the past 30 days, starting with page one."
+  - "Find RFID equipment procurements in Guangdong, distinguishing RFID reader/tag hardware, access or asset systems with RFID modules and pure smart-card devices."
+  - "Analyze the regional and category distribution of RFID equipment notices over six months, stating sample limits."
+interface:
+  type: retrieval
+  category: tender
+  display_name: "RFID设备采购招投标商机雷达"
+  default_prompt: "请使用 $rfid-equipment-procurement-tender-radar 帮我查询RFID设备（读写器、电子标签、天线、手持终端、打印机、通道门、芯片等）相关的招采公告与结果，按公告原文区分RFID设备购置、含RFID模块的门禁/资产/仓储软件平台与纯智能卡条码设备，并给出核验状态与原文链接。"
+  data_source: "世舶招投标数据 API"
+  supports:
+    - "招标公告查询"
+    - "中标结果查询"
+    - "采购意向查询"
+    - "变更澄清查询"
+    - "按地区/时间/金额/采购人筛选"
+    - "近6个月样本分析"
+  defaults:
+    area: "全国"
+    date_range_days: 30
+    page: 1
+    page_size: 10
+    analysis_window_months: 6
+    analysis_max_pages: 5
